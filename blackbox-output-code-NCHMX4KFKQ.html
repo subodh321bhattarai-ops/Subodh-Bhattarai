@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subodh Bhattarai - Nepal News & More</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1e3c72, #2a5298); /* Modern blue gradient */
+            color: #fff;
+            overflow-x: hidden;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero {
+            padding: 50px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .news-card h3 {
+            margin-top: 0;
+            color: #1e3c72;
+        }
+        .politics { border-left: 5px solid #1e3c72; } /* Blue for politics */
+        .environment { border-left: 5px solid #4caf50; } /* Green for environment */
+        .economy { border-left: 5px solid #ff9800; } /* Orange for economy */
+        .culture { border-left: 5px solid #e91e63; } /* Pink for culture */
+        .about, .services {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .services ul {
+            list-style: none;
+            padding: 0;
+        }
+        .services li {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            .hero h2 { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Subodh Bhattarai</h1>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to My Modern Nepal News Hub</h2>
+        <p>Stay updated with the latest from Nepal. News refreshes daily for fresh insights!</p>
+    </section>
+
+    <section class="section">
+        <h2>About Me</h2>
+        <div class="about">
+            <p><strong>Country:</strong> Nepal</p>
+            <p><strong>Gmail:</strong> subodhprivate90@gmail.com</p>
+            <p><strong>Phone Number:</strong> +9779763951438</p>
+            <p>I'm passionate about sharing Nepal's stories and providing a cool, modern platform for news and more.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Nepal News (Refreshes Daily)</h2>
+        <p><em>Note: This section updates with new news every day. Today's date: <span id="current-date"></span></em></p>
+        <div class="news-grid" id="news-container">
+            <!-- News will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>What I Provide</h2>
+        <div class="services">
+            <ul>
+                <li>Daily Nepal News Aggregation</li>
+                <li>Personalized Updates on Politics, Economy, and Culture</li>
+                <li>Contact Form for Inquiries</li>
+                <li>Modern, Responsive Design for All Devices</li>
+                <li>Custom Color Themes Based on News Topics</li>
+                <li>Free Access to Insights and Resources</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Subodh Bhattarai. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Display current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+
+        // Sample news data (7 sets for daily rotation)
+        const newsData = [
+            [
+                { title: "Political Reforms in Nepal", content: "New policies aim to strengthen democracy.", category: "politics" },
+                { title: "Environmental Conservation Efforts", content: "Mount Everest cleanup drives underway.", category: "environment" },
+                { title: "Economic Growth Forecast", content: "Nepal's GDP expected to rise.", category: "economy" }
+            ],
+            [
+                { title: "Cultural Festivals Highlighted", content: "Dashain celebrations bring joy.", category: "culture" },
+                { title: "Government Budget Announced", content: "Focus on infrastructure.", category: "economy" },
+                { title: "Wildlife Protection News", content: "Rhino poaching down.", category: "environment" }
+            ],
+            [
+                { title: "Election Updates", content: "Voter turnout high.", category: "politics" },
+                { title: "Tourism Boom", content: "More visitors to Nepal.", category: "economy" },
+                { title: "Art and Music Scene", content: "New festivals emerging.", category: "culture" }
+            ],
+            [
+                { title: "Climate Change Impact", content: "Nepal adapts to rising temperatures.", category: "environment" },
+                { title: "Trade Agreements Signed", content: "Boosting exports.", category: "economy" },
+                { title: "Political Debates", content: "Key figures discuss future.", category: "politics" }
+            ],
+            [
+                { title: "Heritage Sites Restored", content: "Ancient temples renewed.", category: "culture" },
+                { title: "Energy Initiatives", content: "Solar power expansion.", category: "environment" },
+                { title: "Policy Changes", content: "Tax reforms introduced.", category: "politics" }
+            ],
+            [
+                { title: "Market Trends", content: "Stock market surges.", category: "economy" },
+                { title: "Cultural Exchanges", content: "International collaborations.", category: "culture" },
+                { title: "Forest Conservation", content: "New reserves created.", category: "environment" }
+            ],
+            [
+                { title: "Diplomatic Relations", content: "Nepal strengthens ties.", category: "politics" },
+                { title: "Sustainable Farming", content: "Organic produce gains.", category: "environment" },
+                { title: "Economic Challenges", content: "Inflation monitored.", category: "economy" }
+            ]
+        ];
+
+        // Get day of the week (0-6) for rotation
+        const dayIndex = new Date().getDay();
+        const todaysNews = newsData[dayIndex];
+
+        // Render news
+        const container = document.getElementById('news-container');
+        todaysNews.forEach(news => {
+            const card = document.createElement('div');
+            card.className = `news-card ${news.category}`;
+            card.innerHTML = `<h3>${news.title}</h3><p>${news.content}</p>`;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
